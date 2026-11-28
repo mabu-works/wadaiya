@@ -1,0 +1,1 @@
+{"description":"話題ガチャ — 雑談の話題をランダムで引けるガチャ Web アプリ","name":"wadaiya","private":true,"scripts":{"test":"node --test tests/*.test.mjs"},"version":"1.0.0"}
