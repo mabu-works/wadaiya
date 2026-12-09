@@ -1,7 +1,7 @@
-// 📦 話題ガチャ service worker
+// 話題ガチャ service worker
 // 全コンテンツが同一オリジンなので、アプリの殻をキャッシュしてオフラインでも開けるようにする。
 // 取得は「キャッシュを即返しつつ裏で取り直す」方式で、更新は次回表示から効く。
-const CACHE = "wadaiya-v1";
+const CACHE = "wadaiya-v2";
 const CORE = [
   "/",
   "/index.html",

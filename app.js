@@ -1,12 +1,12 @@
 "use strict";
 // ==========================================
-// 💬 話題ガチャ - 画面の動作
+// 話題ガチャ - 画面の動作
 // ==========================================
 // 話題データは topics.js（TOPIC_BANK）、純粋な計算は gacha-core.js
 // （GachaCore）にあり、このファイルは DOM とのつなぎ込みだけを行う。
 
 // ------------------------------------------
-// 📌 定数
+// 定数
 // ------------------------------------------
 const TOPICS = TOPIC_BANK;
 const ALL = GachaCore.ALL;
@@ -16,7 +16,7 @@ const SPIN_MS = 900;   // シャッフル演出の長さ
 const SPIN_STEP = 70;  // シャッフル演出の切り替え間隔
 
 // ------------------------------------------
-// 📊 状態
+// 状態
 // ------------------------------------------
 let selectedCategory = ALL;
 let current = null;     // 現在表示中の話題 {category, text}
@@ -26,7 +26,7 @@ let favorites = loadFavorites();
 let spinning = false;
 
 // ------------------------------------------
-// 🖥️ DOM 要素
+// DOM 要素
 // ------------------------------------------
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -55,9 +55,9 @@ const els = {
 };
 
 // ------------------------------------------
-// ⭐ お気に入りの読み書き（localStorage）
+// お気に入りの読み書き（localStorage）
 // ------------------------------------------
-// 📥 保存済みお気に入りを読み込む（実在する話題だけを残す）
+// 保存済みお気に入りを読み込む（実在する話題だけを残す）
 function loadFavorites() {
   try {
     const raw = localStorage.getItem(FAV_KEY);
@@ -67,7 +67,7 @@ function loadFavorites() {
     return [];
   }
 }
-// 💾 お気に入りを保存する（保存できない環境でも動作は続ける）
+// お気に入りを保存する（保存できない環境でも動作は続ける）
 function saveFavorites() {
   try {
     localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
@@ -75,14 +75,14 @@ function saveFavorites() {
 }
 
 // ------------------------------------------
-// 🎯 抽選対象
+// 抽選対象
 // ------------------------------------------
 function getPool() {
   return GachaCore.poolFor(TOPICS, selectedCategory);
 }
 
 // ------------------------------------------
-// 💬 トースト
+// トースト
 // ------------------------------------------
 function showToast(msg) {
   els.toast.textContent = msg;
@@ -91,7 +91,7 @@ function showToast(msg) {
 }
 
 // ------------------------------------------
-// 🏷️ カテゴリチップ
+// カテゴリチップ
 // ------------------------------------------
 function renderChips() {
   els.chips.innerHTML = "";
@@ -102,6 +102,7 @@ function renderChips() {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chip" + (selectedCategory === d.name ? " active" : "");
+    b.setAttribute("aria-pressed", selectedCategory === d.name ? "true" : "false");
     b.appendChild(document.createTextNode(d.name));
     const sm = document.createElement("small");
     sm.textContent = d.count + "件";
@@ -117,7 +118,7 @@ function renderChips() {
 }
 
 // ------------------------------------------
-// 📈 統計と件数バッジ
+// 統計と件数バッジ
 // ------------------------------------------
 function updateStats() {
   const stats = GachaCore.computeStats(TOPICS, getPool(), history);
@@ -130,7 +131,7 @@ function updateStats() {
 }
 
 // ------------------------------------------
-// 🔘 アクションボタンの状態
+// アクションボタンの状態
 // ------------------------------------------
 function updateActions() {
   const has = !!current;
@@ -151,7 +152,7 @@ function updateActions() {
 }
 
 // ------------------------------------------
-// 🃏 話題カードの表示
+// 話題カードの表示
 // ------------------------------------------
 function displayTopic(topic, count) {
   current = topic;
@@ -165,7 +166,7 @@ function displayTopic(topic, count) {
 }
 
 // ------------------------------------------
-// 🎰 ガチャ本体（シャッフル演出つき）
+// ガチャ本体（シャッフル演出つき）
 // ------------------------------------------
 function spin() {
   if (spinning) return;
@@ -174,7 +175,7 @@ function spin() {
     showToast("対象の話題がありません");
     return;
   }
-  // 💬 当たりは先に決める（直前と同じ話題は避ける）
+  // 当たりは先に決める（直前と同じ話題は避ける）
   const finalTopic = GachaCore.drawTopic(pool, lastText);
 
   spinning = true;
@@ -203,9 +204,9 @@ function spin() {
 }
 
 // ------------------------------------------
-// 📝 履歴・お気に入りの一覧
+// 履歴・お気に入りの一覧
 // ------------------------------------------
-// 📝 一覧の1行を作る（クリックでカードに表示、お気に入り一覧では解除ボタン付き）
+// 一覧の1行を作る（クリックでカードに表示、お気に入り一覧では解除ボタン付き）
 function makeListItem(topic, isFavList) {
   const li = document.createElement("li");
   const main = document.createElement("div");
@@ -230,6 +231,7 @@ function makeListItem(topic, isFavList) {
     del.className = "li-del";
     del.textContent = "★";
     del.title = "お気に入りから外す";
+    del.setAttribute("aria-label", "お気に入りから外す: " + topic.text);
     del.addEventListener("click", () => {
       favorites = favorites.filter((f) => f.text !== topic.text);
       saveFavorites();
@@ -241,7 +243,7 @@ function makeListItem(topic, isFavList) {
   return li;
 }
 
-// 🕘 履歴一覧を描画する
+// 履歴一覧を描画する
 function renderHistory() {
   els.historyList.innerHTML = "";
   els.historyEmpty.style.display = history.length ? "none" : "";
@@ -250,7 +252,7 @@ function renderHistory() {
   }
 }
 
-// ⭐ お気に入り一覧を描画する
+// お気に入り一覧を描画する
 function renderFavorites() {
   els.favList.innerHTML = "";
   els.favEmpty.style.display = favorites.length ? "none" : "";
@@ -262,7 +264,7 @@ function renderFavorites() {
 }
 
 // ------------------------------------------
-// 🎛️ イベント
+// イベント
 // ------------------------------------------
 els.gachaBtn.addEventListener("click", spin);
 
@@ -271,16 +273,16 @@ els.copyBtn.addEventListener("click", async () => {
   const text = current.text;
   try {
     await navigator.clipboard.writeText(text);
-    showToast("コピーしました 📋");
+    showToast("コピーしました");
   } catch (e) {
-    // 📋 Clipboard API が使えない環境向けのフォールバック
+    // Clipboard API が使えない環境向けのフォールバック
     const ta = document.createElement("textarea");
     ta.value = text;
     document.body.appendChild(ta);
     ta.select();
     try {
       document.execCommand("copy");
-      showToast("コピーしました 📋");
+      showToast("コピーしました");
     } catch (e2) {
       showToast("コピーできませんでした");
     }
@@ -295,7 +297,7 @@ els.favBtn.addEventListener("click", () => {
     showToast("お気に入りから外しました");
   } else {
     favorites.unshift({ category: current.category, text: current.text });
-    showToast("お気に入りに保存しました ⭐");
+    showToast("お気に入りに保存しました");
   }
   saveFavorites();
   renderFavorites();
@@ -317,15 +319,14 @@ $("clearFavBtn").addEventListener("click", () => {
 });
 
 // ------------------------------------------
-// 🌙 テーマ（ダーク既定＋ライト切り替え、選択を保存）
+// テーマ（ダーク既定＋ライト切り替え、選択を保存）
+// アイコンの出し分けは style.css の data-theme セレクタが行う
 // ------------------------------------------
 (function initTheme() {
   const root = document.documentElement;
   if (!root || !root.getAttribute || !root.setAttribute) return;
   function apply(theme) {
     root.setAttribute("data-theme", theme);
-    const btn = $("themeToggle");
-    if (btn) btn.textContent = theme === "light" ? "☀️" : "🌙";
   }
   let theme = root.getAttribute("data-theme");
   if (theme !== "light" && theme !== "dark") {
@@ -343,7 +344,7 @@ $("clearFavBtn").addEventListener("click", () => {
 })();
 
 // ------------------------------------------
-// 🚀 初期化
+// 初期化
 // ------------------------------------------
 renderChips();
 renderHistory();
