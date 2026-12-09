@@ -1,10 +1,10 @@
-/* 話題ガチャ - style.css
+/* 🎰 話題ガチャ - style.css
    外部フォント・外部リソースは使わない。
    デザイン: ダーク既定 + ライト切替、アクセントは indigo → teal のグラデーション。
-   構成: 1. デザイントークン / 2. ベース / 3. レイアウト / 4. コンポーネント / 5. 状態と応答 */
+   構成: デザイントークン / ベース / レイアウト / コンポーネント / 状態と応答 */
 
 /* ==========================================
-   1. デザイントークン
+   🎨 デザイントークン
    ========================================== */
 :root {
   --bg: #0a0f1c;
@@ -15,7 +15,7 @@
   --muted: #9db1c7;
   --accent: #6a8dff;
   --accent-2: #2dd4bf;
-  /* 文字色として使うアクセント（背景とのコントラスト 4.5:1 以上を両テーマで確保する） */
+  /* 🎨 文字色として使うアクセント（背景とのコントラスト 4.5:1 以上を両テーマで確保する） */
   --accent-text: #b9ccff;
   --accent-2-text: #2dd4bf;
   --ok: #34c759;
@@ -44,7 +44,7 @@
 }
 
 /* ==========================================
-   2. ベース
+   🧱 ベース
    ========================================== */
 * {
   box-sizing: border-box;
@@ -84,7 +84,7 @@ a {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-/* スキップリンク: 通常は隠し、フォーカス時だけ先頭に表示する */
+/* ⏭️ スキップリンク: 通常は隠し、フォーカス時だけ先頭に表示する */
 .skip-link {
   position: absolute;
   left: 8px;
@@ -114,7 +114,7 @@ a {
   border: 0;
 }
 
-/* 背景に漂う飾り文字 */
+/* 🔤 背景に漂う飾り文字 */
 .bg-deco {
   position: fixed;
   inset: 0;
@@ -165,7 +165,7 @@ a {
 }
 
 /* ==========================================
-   3. レイアウト
+   📐 レイアウト
    ========================================== */
 .topbar {
   position: sticky;
@@ -208,9 +208,9 @@ main,
 }
 
 /* ==========================================
-   4. コンポーネント
+   🧩 コンポーネント
    ========================================== */
-/* トップバー */
+/* 🧭 トップバー */
 .brand {
   color: var(--text);
   font-weight: 800;
@@ -247,7 +247,7 @@ main,
   line-height: 1;
   padding: 0;
 }
-/* テーマアイコンは data-theme で出し分ける（ダーク=月、ライト=太陽） */
+/* 🌙 テーマアイコンは data-theme で出し分ける（ダーク=月、ライト=太陽） */
 .theme-toggle .icon-sun {
   display: none;
 }
@@ -258,7 +258,7 @@ main,
   display: none;
 }
 
-/* ヘッダー */
+/* 📑 ヘッダー */
 .logo {
   line-height: 1;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
@@ -291,7 +291,7 @@ main,
   font-size: 14px;
 }
 
-/* 統計バー */
+/* 📊 統計バー */
 .stats-bar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -316,7 +316,7 @@ main,
   color: var(--muted);
 }
 
-/* 見出し・カテゴリチップ */
+/* 🏷️ 見出し・カテゴリチップ */
 .section-title {
   position: relative;
   padding-left: 14px;
@@ -363,7 +363,7 @@ main,
   margin-left: 4px;
 }
 .chip.active {
-  /* 塗りつぶしの上の白文字は、通常のグラデーションではコントラスト不足のため濃いめの同系色を使う */
+  /* ⚠️ 塗りつぶしの上の白文字は、通常のグラデーションではコントラスト不足のため濃いめの同系色を使う */
   background: linear-gradient(92deg, #4a5fd9, #0e7c6f);
   border-color: transparent;
   color: #ffffff;
@@ -373,7 +373,7 @@ main,
   color: #ffffff;
 }
 
-/* カプセルマシンと話題カード */
+/* 💊 カプセルマシンと話題カード */
 .gacha-section {
   margin-top: 22px;
   text-align: center;
@@ -470,7 +470,7 @@ main,
   opacity: 0.75;
 }
 .topic-category {
-  /* ダークでは --accent だとバッジ背景とのコントラストが不足するため、見出しグラデーションと同じ淡色を使う */
+  /* ⚠️ ダークでは --accent だとバッジ背景とのコントラストが不足するため、見出しグラデーションと同じ淡色を使う */
   background: rgba(106, 141, 255, 0.14);
   color: var(--accent-text);
   border: 1px solid rgba(106, 141, 255, 0.45);
@@ -492,7 +492,7 @@ main,
   min-height: 1em;
 }
 
-/* ガチャボタンとアクション */
+/* 🎰 ガチャボタンとアクション */
 .gacha-btn {
   margin-top: 16px;
   width: 100%;
@@ -581,7 +581,7 @@ main,
   margin: 8px 0 0;
 }
 
-/* 履歴・お気に入りの一覧 */
+/* 📜 履歴・お気に入りの一覧 */
 .list-section {
   margin-top: 26px;
   background: var(--panel);
@@ -663,7 +663,7 @@ main,
   padding: 2px 4px;
 }
 
-/* フッター（ブランド + 説明 + ナビ） */
+/* 📑 フッター（ブランド + 説明 + ナビ） */
 .footer-brand {
   color: var(--text);
   font-weight: 800;
@@ -687,7 +687,7 @@ main,
 }
 
 /* ==========================================
-   5. 状態と応答
+   📊 状態と応答
    ========================================== */
 @media (max-width: 560px) {
   .topbar-links a {
