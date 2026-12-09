@@ -12,16 +12,16 @@ const TOPICS = TOPIC_BANK;
 const ALL = GachaCore.ALL;
 const FAV_KEY = "wadai-gacha-favorites-v1";
 const THEME_KEY = "wadaiya-theme";
-const SPIN_MS = 900;   // シャッフル演出の長さ
-const SPIN_STEP = 70;  // シャッフル演出の切り替え間隔
+const SPIN_MS = 900; // シャッフル演出の長さ
+const SPIN_STEP = 70; // シャッフル演出の切り替え間隔
 
 // ------------------------------------------
 // 状態
 // ------------------------------------------
 let selectedCategory = ALL;
-let current = null;     // 現在表示中の話題 {category, text}
-let lastText = null;    // 直前に引いた話題の文（連続重複の回避用）
-let history = [];       // このセッションで引いた履歴（新しい順）
+let current = null; // 現在表示中の話題 {category, text}
+let lastText = null; // 直前に引いた話題の文（連続重複の回避用）
+let history = []; // このセッションで引いた履歴（新しい順）
 let favorites = loadFavorites();
 let spinning = false;
 
@@ -71,7 +71,9 @@ function loadFavorites() {
 function saveFavorites() {
   try {
     localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-  } catch (e) { /* 保存不可でも動作継続 */ }
+  } catch (e) {
+    /* 保存不可でも動作継続 */
+  }
 }
 
 // ------------------------------------------
@@ -87,7 +89,9 @@ function getPool() {
 function showToast(msg) {
   els.toast.textContent = msg;
   window.clearTimeout(showToast._t);
-  showToast._t = window.setTimeout(() => { els.toast.textContent = ""; }, 2600);
+  showToast._t = window.setTimeout(() => {
+    els.toast.textContent = "";
+  }, 2600);
 }
 
 // ------------------------------------------
@@ -96,13 +100,17 @@ function showToast(msg) {
 function renderChips() {
   els.chips.innerHTML = "";
   const counts = GachaCore.countByCategory(TOPICS);
-  const defs = [{ name: ALL, count: TOPICS.length }]
-    .concat(GachaCore.categoriesOf(TOPICS).map((c) => ({ name: c, count: counts[c] })));
+  const defs = [{ name: ALL, count: TOPICS.length }].concat(
+    GachaCore.categoriesOf(TOPICS).map((c) => ({ name: c, count: counts[c] })),
+  );
   for (const d of defs) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chip" + (selectedCategory === d.name ? " active" : "");
-    b.setAttribute("aria-pressed", selectedCategory === d.name ? "true" : "false");
+    b.setAttribute(
+      "aria-pressed",
+      selectedCategory === d.name ? "true" : "false",
+    );
     b.appendChild(document.createTextNode(d.name));
     const sm = document.createElement("small");
     sm.textContent = d.count + "件";
@@ -111,7 +119,11 @@ function renderChips() {
       selectedCategory = d.name;
       renderChips();
       updateStats();
-      els.note.textContent = GachaCore.buildNoteText(TOPICS, selectedCategory, d.count);
+      els.note.textContent = GachaCore.buildNoteText(
+        TOPICS,
+        selectedCategory,
+        d.count,
+      );
     });
     els.chips.appendChild(b);
   }
@@ -330,15 +342,24 @@ $("clearFavBtn").addEventListener("click", () => {
   }
   let theme = root.getAttribute("data-theme");
   if (theme !== "light" && theme !== "dark") {
-    try { theme = localStorage.getItem(THEME_KEY); } catch (e) { theme = null; }
+    try {
+      theme = localStorage.getItem(THEME_KEY);
+    } catch (e) {
+      theme = null;
+    }
   }
   apply(theme === "light" ? "light" : "dark");
   const btn = $("themeToggle");
   if (btn && btn.addEventListener) {
     btn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      const next =
+        root.getAttribute("data-theme") === "light" ? "dark" : "light";
       apply(next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* 保存できなくても切り替え自体は有効 */ }
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (e) {
+        /* 保存できなくても切り替え自体は有効 */
+      }
     });
   }
 })();

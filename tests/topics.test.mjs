@@ -29,7 +29,8 @@ test("話題は全109件", () => {
 
 test("カテゴリは7つで、出現順と件数が一致する", () => {
   const counts = new Map();
-  for (const t of TOPICS) counts.set(t.category, (counts.get(t.category) || 0) + 1);
+  for (const t of TOPICS)
+    counts.set(t.category, (counts.get(t.category) || 0) + 1);
   assert.deepEqual([...counts.entries()], EXPECTED);
 });
 
@@ -69,5 +70,8 @@ test("Windows版（Program.cs）の話題データが Web版と完全一致す�
     found.push({ category: unesc(m[1]), text: unesc(m[2]) });
   }
   assert.equal(found.length, TOPICS.length);
-  assert.deepEqual(found, TOPICS.map((t) => ({ category: t.category, text: t.text })));
+  assert.deepEqual(
+    found,
+    TOPICS.map((t) => ({ category: t.category, text: t.text })),
+  );
 });

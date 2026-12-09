@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | v2.0.0 |
+| バージョン | v2.0.1 |
 | 状態 | 公開中 |
 | 稼働先 | [wadaiya.vercel.app](https://wadaiya.vercel.app) |
 | 実装 | HTML / CSS / JavaScript（静的サイト、ビルド不要）＋ Windows 版（.NET 8 / WinForms） |

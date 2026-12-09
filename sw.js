@@ -1,7 +1,7 @@
 // 話題ガチャ service worker
 // 全コンテンツが同一オリジンなので、アプリの殻をキャッシュしてオフラインでも開けるようにする。
 // 取得は「キャッシュを即返しつつ裏で取り直す」方式で、更新は次回表示から効く。
-const CACHE = "wadaiya-v2";
+const CACHE = "wadaiya-v2.0.1";
 const CORE = [
   "/",
   "/index.html",
@@ -16,17 +16,23 @@ const CORE = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE)
+    caches
+      .open(CACHE)
       .then((cache) => cache.addAll(CORE))
-      .then(() => self.skipWaiting())
+      .then(() => self.skipWaiting()),
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)),
+        ),
+      )
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -46,6 +52,6 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(() => hit);
       return hit || network;
-    })
+    }),
   );
 });
